@@ -2,28 +2,25 @@ import { useState, useEffect } from "react";
 import { navLinks } from "../data";
 
 const Navbar = () => {
-  const [active, setActive] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setActive(window.scrollY > 150);
+    const handleScroll = () => setScrolled(window.scrollY > 10);
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
-    <nav className="navbar py-7 flex items-center justify-between">
-      <div className="logo px-4">
-        <p className="text-3xl font-bold bg-white text-black p-1 md:bg-transparent md:text-white">Portfolio</p>
-      </div>
-      <ul
-        className={`menu flex items-center sm:gap-10 gap-4 sm:static fixed left-1/2 -translate-x-1/2
-        md:-translate-x-0 md:opacity-100 bg-white/30 backdrop-blur-md p-4 rounded-br-2xl
-        rounded-bl-2xl md:bg-transparent transition-all md:transition-none z-40 ${active ? "top-0 opacity-100" : "-top-10 opacity-0"}`}
-      >
+    <nav
+      className={`navbar sticky top-0 z-40 flex flex-col sm:flex-row items-center justify-between gap-3 px-4 rounded-b-2xl transition-all
+      ${scrolled ? "py-3 bg-zinc-800/80 backdrop-blur-md shadow-lg" : "py-7"}`}
+    >
+      <p className="text-2xl sm:text-3xl font-bold">Portfolio</p>
+      <ul className="menu flex items-center sm:gap-10 gap-5">
         {navLinks.map((link) => (
           <li key={link.href}>
-            <a href={link.href} className="sm:text-lg text-base font-medium">
+            <a href={link.href} className="sm:text-lg text-base font-medium hover:text-violet-400">
               {link.label}
             </a>
           </li>
