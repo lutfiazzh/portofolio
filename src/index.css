@@ -1,7 +1,29 @@
 @import "tailwindcss";
 
-@layer base{
-    body {
-        font-family: "Poppins", sans-serif;
-    }
+@layer base {
+  body {
+    font-family: "Poppins", sans-serif;
+  }
+}
+
+/* Hero entrance animation (replaces animate.css fadeInUp) */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 100%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@utility fade-in-up {
+  animation: fade-in-up 1s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in-up {
+    animation: none;
+  }
 }

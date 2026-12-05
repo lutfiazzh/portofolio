@@ -1,18 +1,43 @@
-# React + Vite
+# Lutfiatul Ngazizah — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio website of Lutfiatul Ngazizah, a Statistics graduate from Diponegoro University with an interest in data analysis, data visualization, and machine learning.
 
-Currently, two official plugins are available:
+**Live site:** https://lutfiazzh.github.io/portofolio/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Sections
 
-## React Compiler
+- **Home** — introduction and CV download
+- **About** — background and the tools I use
+- **Projects** — dashboards, clustering, classification, and web projects
+- **Contact** — contact form powered by [FormSubmit](https://formsubmit.co/)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the ESLint configuration
+- [React](https://react.dev/) and [Vite](https://vite.dev/)
+- [Tailwind CSS](https://tailwindcss.com/)
+- [AOS](https://michalsnik.github.io/aos/) for scroll animations
+- GitHub Actions and GitHub Pages for deployment
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Running locally
 
-//testt
+```bash
+npm install
+npm run dev      # start the development server
+npm run lint     # check the code
+npm run build    # build for production into dist/
+npm run preview  # preview the production build
+```
+
+## Updating content
+
+Projects, tools, navigation, and social links are defined in [`src/data.js`](src/data.js). Images live in [`public/assets/`](public/assets/).
+
+## Deployment
+
+Every push to `main` builds and publishes the site automatically (see [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)).
+
+## Contact
+
+- [LinkedIn](https://www.linkedin.com/in/lutfiatulngazizah/)
+- [GitHub](https://github.com/lutfiazzh)
+- [Instagram](https://www.instagram.com/ltfia_zh/)

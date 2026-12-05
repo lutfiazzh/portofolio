@@ -1,27 +1,27 @@
+import Icon from "./Icon";
+import { navLinks, socialLinks } from "../data";
+
 const Footer = () => {
   return (
-    <div className="mt-32 p-4 flex md:flex-row flex-col gap-6 md:gap-0 justify-between items-center">
-        <h1 className="text-2xl font-bold">
-            Portfolio
-        </h1>
-        <div className="flex gap-7">
-            <a href="#beranda" >Home</a>
-            <a href="#tentang" >About</a>
-            <a href="#proyek" >Projects</a>
-        </div>
-        <div className="flex items-center gap-3">
-            <a href="https://www.linkedin.com/in/lutfiatulngazizah/">
-                <i className="ri-linkedin-fill ri-2x"></i>
+    <footer className="mt-32 p-4 flex md:flex-row flex-col gap-6 md:gap-0 justify-between items-center">
+      <p className="text-2xl font-bold">Portfolio</p>
+      <div className="flex gap-7">
+        {navLinks
+          .filter((link) => link.href !== "#kontak")
+          .map((link) => (
+            <a key={link.href} href={link.href}>
+              {link.label}
             </a>
-            <a href="https://www.instagram.com/ltfia_zh/">
-                <i className="ri-instagram-fill ri-2x"></i>
-            </a>
-            <a href="https://github.com/lutfiazzh">
-                <i className="ri-github-fill ri-2x"></i>
-            </a>
-            
-        </div>
-    </div>
+          ))}
+      </div>
+      <div className="flex items-center gap-3">
+        {socialLinks.map((social) => (
+          <a key={social.icon} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.label}>
+            <Icon name={social.icon} className="w-8 h-8" />
+          </a>
+        ))}
+      </div>
+    </footer>
   );
 };
 
