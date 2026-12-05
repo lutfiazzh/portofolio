@@ -17,7 +17,7 @@ function App() {
   return (
     <>
       {!ready && <Preloader onDone={handleLoaded} />}
-      <div className="container mx-auto">
+      <div className="container mx-auto relative">
         <Navbar />
 
         <main>

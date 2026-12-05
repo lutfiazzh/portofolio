@@ -30,5 +30,5 @@
 
 /* Keep section titles from hiding behind the sticky header after clicking a menu link */
 html {
-  scroll-padding-top: 6rem;
+  scroll-padding-top: 4rem;
 }
